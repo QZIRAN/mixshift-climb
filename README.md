@@ -40,7 +40,7 @@ The lesson reports first attempts separately from success after feedback. Four m
 
 ## Verification and provenance
 
-Run `node tests/math.cjs`. For the browser regression, use Python with Playwright and installed Google Chrome, then run `python tests/browser.py`. Pass a URL as its first argument to repeat against a hosted build. The script checks five viewport sizes, including simulated touch input, the visible marks at every slider setting, ties, wrong-answer feedback, transfer and reset. These are software tests.
+Run `node tests/math.cjs`. For the browser regression, use Python with Playwright and installed Google Chrome, then run `python tests/browser.py`. Pass a URL as its first argument to repeat against a hosted build. The script checks seven viewport sizes, including simulated touch input, the visible marks at every slider setting, ties, visibility of the next step and wrong-answer feedback, transfer and reset. These are software tests.
 
 Built for ConstructEd 2026 using HTML, CSS, vanilla JavaScript and original SVG artwork. OpenAI Codex assisted with lesson design, implementation, illustration, project writing and automated testing. There is no live AI in the learner experience.
 

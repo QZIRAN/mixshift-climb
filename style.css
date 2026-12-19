@@ -48,6 +48,7 @@ td:last-child{color:var(--green)}
 .primary:hover{background:var(--green)}
 .notice{background:#fffbee;padding:12px 14px;border-radius:8px;margin-top:14px;border-left:4px solid #e19a27;font-size:16px}
 .notice:empty{display:none}
+#feedback,#next{scroll-margin-block:12px}
 .dotgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;margin:12px 0}
 .col{display:grid;gap:3px}
 .dot{height:7px;border-radius:5px;border:1px solid var(--c)}

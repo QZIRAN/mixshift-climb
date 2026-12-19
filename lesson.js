@@ -32,6 +32,11 @@ function choices(items, act) {
   })
   byId('feedback').before(box)
 }
+function showFeedback(message) {
+  const feedback=byId('feedback')
+  feedback.textContent=message
+  feedback.scrollIntoView({block:'nearest'})
+}
 function again(focus=true) {
   document.querySelector("footer details").open=false
   records=[]
@@ -84,7 +89,14 @@ function build() {
     byId('next').hidden=gap>=0
   }
   slider.oninput=()=>update(+slider.value)
-  byId('harder').onclick=()=>update(mix-10)
+  function revealNext() {
+    const next=byId('next')
+    if (!next.hidden && next.getBoundingClientRect().bottom>innerHeight &&
+        next.getBoundingClientRect().bottom-slider.getBoundingClientRect().top+16<innerHeight)
+      next.scrollIntoView({block:'nearest'})
+  }
+  slider.onchange=revealNext
+  byId('harder').onclick=()=>{update(mix-10); revealNext()}
   byId('easier').onclick=()=>update(mix+10)
   byId('next').onclick=()=>{reversal=mix; explain()}
   update(mix)
@@ -96,7 +108,7 @@ function quiz(id, options, correct, feedback, next) {
     if (!record.tries) record.first=i===correct
     record.tries++
     if (i===correct) next()
-    else byId('feedback').textContent=feedback[i]
+    else showFeedback(feedback[i])
   })
 }
 function explain() {
@@ -171,7 +183,7 @@ function construct() {
       return {name,easy,total,status:checkReport(easy,total,i===0?1:-1)}
     })
     if(pair.some(r=>r.status==='format')){
-      byId('feedback').textContent='Fill all four boxes. Use 10 to 90 in tens for easy attempts and a whole number from 0 to 100 for total finishes.'
+      showFeedback('Fill all four boxes. Use 10 to 90 in tens for easy attempts and a whole number from 0 to 100 for total finishes.')
     } else {
       const passed=pair.every(r=>r.status==='correct')
       if(!record.tries) record.first=passed
@@ -183,9 +195,8 @@ function construct() {
         tie:'That ties last week. Shift ten attempts to break the tie.',
         direction:'Your sum works, but the change goes the other way. Check which route has the higher rate.'
       }
-      byId('feedback').textContent=pair.map(r=>r.name+' — '+tips[r.status]).join(' ')
+      showFeedback(pair.map(r=>r.name+' — '+tips[r.status]).join(' '))
     }
-    byId('feedback').scrollIntoView({block:'nearest'})
   }
 }
 function finish(pair){
