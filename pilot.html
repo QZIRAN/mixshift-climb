@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixshift · Classroom assessment</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:800px;margin:30px auto;width:94%}
+nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{justify-content:space-between;margin-bottom:24px}
+a{color:var(--green);font-weight:650;text-underline-offset:4px}
+.sheet{padding:clamp(18px,4vw,42px);background:white;border:1px solid var(--line);border-radius:18px;margin:22px 0}
+h1{font-size:clamp(33px,5vw,46px)}
+h2{font-size:28px}
+h3{margin:24px 0 6px}
+td,td:first-child{font-size:17px}
+th,td{padding:10px 4px}
+.line{height:30px;border-bottom:1px solid #98aca5}
+.code{margin-top:12px;color:#47645d;font-size:15px}
+.note{margin-top:16px;padding:14px;border-left:4px solid var(--green);background:var(--fog)}
+.actions a,.actions button{display:inline-flex;align-items:center;padding:8px 14px;min-height:44px}
+.actions button{background:var(--ink);color:white}
+@media(max-width:465px){
+td,td:first-child{font-size:15px}
+th{letter-spacing:0;font-size:11px}
+}
+@media print{
+@page{margin:15mm}
+nav,.actions{display:none}
+body{background:white;color:black;font:11.5pt/1.35 Arial,sans-serif}
+main{margin:0;width:auto;max-width:none}
+.sheet{margin:0;padding:0;border:0;break-before:page}
+.sheet:first-of-type{break-before:auto}
+h1{font-size:26pt}
+h2{font-size:20pt}
+h3{font-size:13pt;margin-top:14pt}
+td,td:first-child{font-size:11pt}
+.line{height:9mm}
+.note{padding:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Mixshift</a><div class="actions"><a href="pilot.html">Teacher guide</a><a href="?form=A">Form A</a><a href="?form=B">Form B</a><button id="print">Print</button></div></nav>
+<section class="sheet" id="guide">
+<div class="eyebrow">Teacher guide &nbsp; / &nbsp; Proposed pilot</div>
+<h1>Can the idea travel?</h1>
+<p>Check whether students can reconstruct an average after the slider and answer choices disappear. These are fictional cases. The forms have not been tested with learners.</p>
+<h3>Before and one week later</h3>
+<p>With permission, assign half the class A then B and the other half B then A at random. Print the forms separately. Allow the same time and calculator access on both days. Give the lesson after the first form. Withhold the key and hints until the second is complete.</p>
+<p>Use a random pair code to match papers. Keep them local and omit names. This page sends no answers anywhere.</p>
+<h3>Score each form out of three</h3>
+<ol>
+<li>One point for explaining that the current mix is unknown and naming one group count or share that would determine it.</li>
+<li>One point for two feasible allocations of all 100 items with correct sums, one strictly above and one strictly below the earlier total. Accept any valid pair.</li>
+<li>One point for applying both current rates to the earlier counts and showing the correct total. An unweighted average earns no credit here.</li>
+</ol>
+<h3>Key for teachers</h3>
+<p><strong>A.</strong> Earlier total 48 + 4 = 52. With x short routes, the new total is 30 + 0.4x. At 30 and 70 short routes it is 42 and 58. At the old mix, 56 + 6 = 62.</p>
+<p><strong>B.</strong> Earlier total 56 + 12 = 68. With x short books, the new total is 50 + 0.4x. At 20 and 60 short books it is 58 and 74. At the old mix, 63 + 15 = 78.</p>
+<h3>Decide what to change</h3>
+<p>Have two readers score independently without knowing the test day. Record disagreements before resolving them. Report the count of matched pairs, missing forms, gains, ties and declines by item and form order. Without a comparison group, practice and form differences could explain changes.</p>
+<p class="note">If students pass item 2 but miss item 3, ask them to label the two denominators before they multiply. Test that revision against the original lesson in a future pilot.</p>
+</section>
+<section class="sheet" id="A">
+<div class="eyebrow">Mixshift &nbsp; / &nbsp; Form A</div>
+<div class="code">Pair code __________________</div>
+<h1>The bike courier</h1>
+<p>A courier rode 100 delivery routes in each of two months. The team counts routes completed on time. Last month, 52 were on time.</p>
+<table><thead><tr><th>Route</th><th>Last month</th><th>This month</th></tr></thead>
+<tbody><tr><td>Short</td><td>48 of 80</td><td>70%</td></tr><tr><td>Long</td><td>4 of 20</td><td>30%</td></tr></tbody></table>
+<h3>1. A headline says “More deliveries on time.”</h3>
+<p>Does the log prove it? Explain. If information is missing, name one number that would settle the question.</p>
+<div class="line"></div><div class="line"></div><div class="line"></div>
+<h3>2. Reconstruct this month.</h3>
+<p>Give two possible sets of route counts that lead to opposite conclusions about the headline. Use positive multiples of ten for each route type. Show your sums.</p>
+<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+<h3>3. Compare the same mix.</h3>
+<p>With this month’s rates and last month’s route counts, how many routes would finish on time? Show your calculation.</p>
+<div class="line"></div><div class="line"></div>
+</section>
+<section class="sheet" id="B">
+<div class="eyebrow">Mixshift &nbsp; / &nbsp; Form B</div>
+<div class="code">Pair code __________________</div>
+<h1>The reading club</h1>
+<p>Club members started 100 books each term. They counted books finished by the end of that term. Last term, they finished 68.</p>
+<table><thead><tr><th>Book</th><th>Last term</th><th>This term</th></tr></thead>
+<tbody><tr><td>Long</td><td>12 of 30</td><td>50%</td></tr><tr><td>Short</td><td>56 of 70</td><td>90%</td></tr></tbody></table>
+<h3>1. A headline says “More books finished.”</h3>
+<p>Does the log prove it? Explain. If information is missing, name one number that would settle the question.</p>
+<div class="line"></div><div class="line"></div><div class="line"></div>
+<h3>2. Reconstruct this term.</h3>
+<p>Give two possible sets of book counts that lead to opposite conclusions about the headline. Use positive multiples of ten for each book type. Show your sums.</p>
+<div class="line"></div><div class="line"></div><div class="line"></div><div class="line"></div>
+<h3>3. Compare the same mix.</h3>
+<p>With this term’s rates and last term’s book counts, how many books would be finished? Show your calculation.</p>
+<div class="line"></div><div class="line"></div>
+</section>
+</main>
+<script>
+const form=new URLSearchParams(location.search).get('form')
+if(form==='A'||form==='B'){
+  for(const section of document.querySelectorAll('.sheet')) {
+    if(section.id!==form) section.remove()
+  }
+  document.title='Mixshift · Form '+form
+}
+document.getElementById('print').onclick=()=>window.print()
+</script>
+</body>
+</html>

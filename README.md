@@ -30,6 +30,8 @@ The repair case deliberately breaks the pattern. The overall count rises from 50
 
 ## Evaluation
 
+[Printable pilot kit](https://qziran.github.io/mixshift-climb/pilot.html) · [Courier worksheet](https://qziran.github.io/mixshift-climb/pilot.html?form=A) · [Reading club worksheet](https://qziran.github.io/mixshift-climb/pilot.html?form=B)
+
 The lesson reports first attempts separately from success after feedback. Four multiple-choice checks cover the mechanism, fixed-mix calculation, within-group comparison in a new context and transfer of weighting. A fifth check requires two counterexamples to the claim that the route rates determine the overall direction. Format errors do not count as scored attempts. Completing the lesson is insufficient evidence of durable learning.
 
 **Answer key for the final challenge.** The second gym starts at 42 + 8 = 50 finishes. Its new total is 30 + x/2, where x counts easy attempts. A tie now needs 40 easy attempts. Five possible mixes yield a gain and three yield a drop, so there are 15 valid pairs. For example, 70 easy attempts produce 56 + 9 = 65 finishes, while 20 easy attempts produce 16 + 24 = 40. Reusing the first gym’s 50/50 reversal would now yield a gain.
