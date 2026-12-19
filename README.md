@@ -1,8 +1,10 @@
 # Mixshift · The climbing gym puzzle
 
-[Play the lesson](https://qziran.github.io/mixshift-climb/) · [Check the math](tests/math.cjs) · [Reproduce browser checks](tests/browser.py)
+[Play the lesson](https://qziran.github.io/mixshift-climb/) · [One-minute walkthrough](https://qziran.github.io/mixshift-climb/demo.html) · [Check the math](tests/math.cjs) · [Reproduce browser checks](tests/browser.py)
 
 Both routes gained ten percentage points. Did the gym improve? Try answering before reading on.
+
+The optional walkthrough shows an automated Chrome session with English captions and a text alternative. Its answers demonstrate the feedback mechanism. They are not learner data. Only the walkthrough page loads video.
 
 Mixshift is a short interactive lesson for students who can calculate a percentage but may forget to ask what went into its denominator. It uses fictional data. Open `index.html` locally with its neighboring files, or use the link above. No install, account, API key, analytics or network connection is needed to run a downloaded copy.
 
