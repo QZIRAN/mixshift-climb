@@ -112,3 +112,10 @@ td:first-child{font-size:15px}
 @media(min-width:591px) and (max-width:770px){.hero{background-size:43% auto}h1{font-size:5.4vw}}
 @media(max-width:590px){.hero{padding-top:14px;padding-bottom:12px}.choices button{padding:10px 12px}.nav{height:58px}.choices{gap:6px}.panel{padding-block:14px}}
 @media(forced-colors:active){.solid{background:CanvasText;forced-color-adjust:none}}
+.hero.compact{background:none;padding:22px 0}
+.compact h1{font-size:clamp(28px,5vw,49px);margin:8px 0 0}
+fieldset{border:none;padding:0;margin:16px 0 0;min-width:0}
+legend{font-weight:700;padding:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{font-size:15px;font-weight:500;margin-top:4px;min-width:0}
+.fields input{font:600 20px "Segoe UI",sans-serif;cursor:text;color:var(--ink);border:1px solid #688d82;border-radius:8px;padding:8px;height:46px;background:white}

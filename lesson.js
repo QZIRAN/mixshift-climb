@@ -1,9 +1,14 @@
 'use strict'
 const byId = id => document.getElementById(id)
 const root = byId('lesson')
+const hero = document.querySelector('.hero')
+const originalHero = hero.innerHTML
 const labels = ['Predict','Build','Explain','Transfer','Review']
 let prediction, reversal, records, mix
-function render(stage, left, title, prompt, controls, focus=true) {
+function render(stage, left, title, prompt, controls, focus=true, heading='The repair <em>shop.</em>') {
+  hero.classList.toggle('compact', stage >= 4)
+  hero.innerHTML = stage < 4 ? originalHero :
+    `<div class="eyebrow">Field notes &nbsp; / &nbsp; Statistics</div><h1>${stage===5?'Your <em>evidence.</em>':heading}</h1>`
   root.innerHTML = `<div class="grid"><section class="panel" id="data" tabindex="-1" aria-label="Evidence">${left}</section>
   <section class="panel task" aria-labelledby="ask"><div class="step">0${stage} / 05 &nbsp; ${labels[stage-1]}
   <span class="steps" aria-hidden="true">${labels.map((_,i)=>'<i class="'+(i<stage?'fill':'')+'"></i>').join('')}</span></div>
@@ -136,18 +141,65 @@ function transfer(part) {
     render(4,evidence,'Test a different mix.',
     'Keep May’s repair rates. How many jobs would finish that day with April’s mix of 60 complex and 40 simple jobs?','')
     quiz('Apply weights in a new setting',['58 jobs','60 jobs','66 jobs'],0,
-    ['','A simple average assumes a 50/50 split. Use April’s 60/40 split.','66 uses May’s mix. Apply May’s rates to April’s job counts.'],finish)
+    ['','A simple average assumes a 50/50 split. Use April’s 60/40 split.','66 uses May’s mix. Apply May’s rates to April’s job counts.'],construct)
   }
 }
-function finish(){
+function construct() {
+  const rows = [['up','Above 50'],['down','Below 50']]
+  render(4,`<div class="eyebrow">Final challenge &nbsp; / &nbsp; A second gym</div>
+    <h2>Two routes, new numbers</h2>
+    <p>Last week, 50 of 100 climbs reached the top. Both routes improved this week, but the attempt counts are missing.</p>
+    <table><thead><tr><th>Route</th><th>Last week</th><th>This week</th></tr></thead>
+    <tbody><tr><td><i class="a"></i>Easy</td><td>42/60</td><td>80%</td></tr>
+    <tr><td><i class="b"></i>Hard</td><td>8/40</td><td>30%</td></tr></tbody></table>
+    <p class="muted">Each possible week has 100 attempts. Subtract easy attempts from 100 to find the number of hard attempts.</p>`,
+    'Can you prove both outcomes?',
+    'Choose easy attempts in tens from 10 to 90. Calculate total finishes for a week above 50 and a week below 50.',
+    `<form id="reports" autocomplete="off" novalidate>
+    ${rows.map(([key,name])=>`<fieldset><legend>${name} finishes</legend>
+      <div class="fields"><label>Easy attempts<input inputmode="numeric" aria-label="Easy attempts, ${name} finishes" id="${key}Easy"></label>
+      <label>Total finishes<input inputmode="numeric" aria-label="Total finishes, ${name}" id="${key}Total"></label></div>
+    </fieldset>`).join('')}
+    <button class="primary">Check both weeks →</button></form>`,true,'One log, <em>two stories.</em>')
+  const record={id:'Build two opposite outcomes',tries:0,first:null}
+  records.push(record)
+  const read=id=>/^\d{1,3}$/.test(byId(id).value.trim())?Number(byId(id).value):NaN
+  byId('reports').onsubmit=event=>{
+    event.preventDefault()
+    const pair=rows.map(([key,name],i)=>{
+      const easy=read(key+'Easy'), total=read(key+'Total')
+      return {name,easy,total,status:checkReport(easy,total,i===0?1:-1)}
+    })
+    if(pair.some(r=>r.status==='format')){
+      byId('feedback').textContent='Fill all four boxes. Use 10 to 90 in tens for easy attempts and a whole number from 0 to 100 for total finishes.'
+    } else {
+      const passed=pair.every(r=>r.status==='correct')
+      if(!record.tries) record.first=passed
+      record.tries++
+      if(passed) return finish(pair)
+      const tips={
+        correct:'This row works. Keep it.',
+        arithmetic:'Check your sum. Count 8 finishes per ten easy attempts and 3 per ten hard attempts.',
+        tie:'That ties last week. Shift ten attempts to break the tie.',
+        direction:'Your sum works, but the change goes the other way. Check which route has the higher rate.'
+      }
+      byId('feedback').textContent=pair.map(r=>r.name+' — '+tips[r.status]).join(' ')
+    }
+    byId('feedback').scrollIntoView({block:'nearest'})
+  }
+}
+function finish(pair){
   const n=records.filter(r=>r.first).length
-  render(5,`<div class="eyebrow">Your field notes</div><h2>${n} of 4 on the first try</h2>
+  render(5,`<div class="eyebrow">Your field notes</div><h2>${n} of ${records.length} on the first try</h2>
     <p>Starting prediction (unscored) — ${['up','down','either direction'][prediction]}.</p>
     <ul>${records.map(r=>`<li>${r.id}<br><strong>${r.first?'First try':'After feedback · '+r.tries+' attempts'}</strong></li>`).join('')}</ul>
     <p class="muted">This is a record of this run. A fresh explanation in your own words is a better check for lasting understanding.</p>`,
-    'Which average do you need?',
-    'In May, complex repairs improved from 30% to 50%, while simple repairs fell from 80% to 70%. The groups moved in different directions, so this is no Simpson reversal.',
-    `<p>For actual workload, report 66 same-day fixes. To compare rates at April’s mix, calculate 60 × 50% + 40 × 70% = 58. The question determines the weights.</p>
+    'Two valid headlines',
+    'The second gym finished 50 climbs last week. You kept both new rates fixed at 80% and 30%.',
+    `<table><thead><tr><th>Easy / hard</th><th>Finishes</th><th>Total</th></tr></thead>
+    <tbody>${pair.map(r=>`<tr><td>${r.easy} / ${100-r.easy}</td><td>${8*r.easy/10} + ${3*(100-r.easy)/10}</td><td>${r.total}%</td></tr>`).join('')}</tbody></table>
+    <p>Only your second row reverses the trend in both groups. At 40 easy and 60 hard attempts, 32 + 18 = 50 would tie.</p>
+    <p>In the shop, complex repairs improved from 30% to 50% while simple repairs fell from 80% to 70%. The groups moved in opposite directions. May had 66 same-day fixes, or 60 × 50% + 40 × 70% = 58 at April’s mix.</p>
     <p><strong>Teach it back.</strong> Why could the gym’s total fall? Name one missing number you would ask for before trusting a new headline.</p>
     <button id="redo" class="primary">Run the experiment again ↻</button>`)
   byId('redo').onclick=()=>again()

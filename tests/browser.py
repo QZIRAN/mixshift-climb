@@ -66,9 +66,29 @@ def exercise(browser, width, height, retry):
     press('#transfer')
     test(2)
     test(1)
-    assert ('0 of 4' if retry else '4 of 4') in page.inner_text('#data')
+    def submit(values):
+        for name,value in zip(['upEasy','upTotal','downEasy','downTotal'],values):
+            page.fill('#'+name,str(value))
+        press('#reports button')
+    for invalid in ['', 'xx', '2e1', '99', '0500']:
+        submit([invalid,55,20,40])
+        assert 'Fill all four' in page.inner_text('#feedback')
+    if retry:
+        submit([40,50,20,50])
+        assert 'ties' in page.inner_text('#feedback') and 'sum' in page.inner_text('#feedback')
+        submit([30,45,80,70])
+        assert page.inner_text('#feedback').count('other way') == 2
+        submit([90,75,40,50])
+        assert 'Keep it' in page.inner_text('#feedback')
+    submit([90,75,10,35] if retry else [50,55,30,45])
+    assert ('0 of 5' if retry else '5 of 5') in page.inner_text('#data')
+    assert ('4 attempts' if retry else 'First try') in page.inner_text('#data')
+    assert ('75%' if retry else '55%') in page.inner_text('.task')
+    assert ('35%' if retry else '45%') in page.inner_text('.task')
     assert '58' in page.inner_text('.task')
     press('#redo')
+    assert 'Both routes improved' in page.inner_text('h1')
+    assert page.locator('#reports').count()==0
     answer(1)
     assert page.input_value('#easy') == '80'
     press('#reset')
